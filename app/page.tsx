@@ -499,102 +499,110 @@ export default function Home() {
         }}
       />
 
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/20 glass-dark">
-        <div className="flex items-center justify-between w-full px-6 py-4">
-          {/* Logo */}
-          <a href="/" className="flex items-center gap-2 hover:opacity-80 transition">
-            <img src="/logo.webp" alt="Movodream Logo" className="h-10 w-auto" />
-          </a>
+      <header className="fixed inset-x-0 top-0 z-50 bg-white border-b border-black/5 shadow-sm">
+  <div className="flex items-center justify-between w-full px-6 lg:px-12 py-5">
 
-          {/* Nav Menu - Desktop */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                aria-label={`Navigate to ${item.label} section`}
-                className="text-sm uppercase tracking-[0.15em] text-text-muted hover:text-accent transition duration-300 font-medium relative group"
-              >
-                {item.label}
-                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-          </nav>
+    {/* Logo */}
+    <a href="/" className="flex items-center gap-2 hover:opacity-90 transition">
+      <img
+        src="/logo.webp"
+        alt="Movodream Logo"
+        className="h-10 w-auto"
+      />
+    </a>
 
-          {/* Right Section - Desktop */}
-          <div className="hidden md:flex items-center gap-4">
-            <button aria-label="Contact us" className="px-6 py-2 text-sm uppercase tracking-[0.15em] text-text-muted hover:text-accent transition duration-300 font-medium">
-              Contact
-            </button>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Start planning your trip"
-              className="px-6 py-2 bg-accent text-white text-sm uppercase tracking-[0.15em] font-semibold rounded-full hover:shadow-lg hover:shadow-accent/50 transition-all duration-300 hover:glow"
-            >
-              Start Planning
-            </motion.button>
-          </div>
+    {/* Desktop Navigation */}
+    <nav className="hidden md:flex items-center gap-12">
+      {navItems.map((item) => (
+        <a
+          key={item.id}
+          href={`#${item.id}`}
+          aria-label={`Navigate to ${item.label}`}
+          className="text-[15px] font-medium text-[#27314A] hover:text-[#d71789] transition-all duration-300 relative group"
+        >
+          {item.label}
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-              className="flex flex-col gap-1.5 p-2"
-            >
-              <span
-                className={`w-6 h-0.5 bg-accent transition duration-300 ${
-                  mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-                }`}
-              />
-              <span
-                className={`w-6 h-0.5 bg-accent transition duration-300 ${
-                  mobileMenuOpen ? 'opacity-0' : ''
-                }`}
-              />
-              <span
-                className={`w-6 h-0.5 bg-accent transition duration-300 ${
-                  mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-                }`}
-              />
-            </button>
-          </div>
-        </div>
+          <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[#d71789] transition-all duration-300 group-hover:w-full" />
+        </a>
+      ))}
+    </nav>
 
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-white/20 glass-dark"
+    {/* Right Section */}
+    <div className="hidden md:flex items-center gap-6">
+
+      <button
+        aria-label="Contact us"
+        className="text-[15px] font-medium tracking-wide text-[#27314A] hover:text-[#d71789] transition-all duration-300"
+      >
+        Contact
+      </button>
+
+      <motion.button
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.96 }}
+        aria-label="Start planning"
+        className="rounded-full bg-[#e3278f] px-8 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-white shadow-md transition-all duration-300 hover:bg-[#d61f83] hover:shadow-xl"
+      >
+        Start Planning
+      </motion.button>
+    </div>
+
+    {/* Mobile Menu Button */}
+    <div className="md:hidden">
+      <button
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={mobileMenuOpen}
+        className="flex flex-col gap-1.5"
+      >
+        <span
+          className={`w-6 h-0.5 bg-black transition duration-300 ${
+            mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
+          }`}
+        />
+        <span
+          className={`w-6 h-0.5 bg-black transition duration-300 ${
+            mobileMenuOpen ? 'opacity-0' : ''
+          }`}
+        />
+        <span
+          className={`w-6 h-0.5 bg-black transition duration-300 ${
+            mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
+          }`}
+        />
+      </button>
+    </div>
+  </div>
+
+  {/* Mobile Menu */}
+  {mobileMenuOpen && (
+    <motion.div
+      initial={{ opacity: 0, height: 0 }}
+      animate={{ opacity: 1, height: 'auto' }}
+      exit={{ opacity: 0, height: 0 }}
+      className="md:hidden border-t border-black/10 bg-white"
+    >
+      <div className="px-6 py-6 space-y-5">
+        {navItems.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-[15px] font-medium text-[#27314A] hover:text-[#d71789] transition-all duration-300"
           >
-            <div className="px-6 py-6 space-y-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label={`Navigate to ${item.label} section`}
-                  className="block text-sm uppercase tracking-[0.15em] text-text-muted hover:text-accent transition duration-300 font-medium"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <div className="flex flex-col gap-3 pt-4 border-t border-text-light/20">
-                <button aria-label="Contact us" className="w-full px-6 py-2 text-sm uppercase tracking-[0.15em] text-accent border border-accent rounded-full hover:bg-accent/10 transition duration-300 font-medium">
-                  Contact
-                </button>
-                <button aria-label="Start planning your trip" className="w-full px-6 py-2 bg-accent text-white text-sm uppercase tracking-[0.15em] font-semibold rounded-full hover:shadow-lg hover:shadow-accent/30 transition duration-300">
-                  Start Planning
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </header>
+            {item.label}
+          </a>
+        ))}
+
+        <div className="pt-4 border-t border-black/10">
+          <button className="w-full rounded-full bg-[#e3278f] py-3 text-sm font-semibold uppercase tracking-[0.15em] text-white">
+            Start Planning
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  )}
+</header>
 
       {/* Hero Section */}
       <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden">
@@ -2090,36 +2098,42 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute right-6 bottom-6 z-50 rounded-2xl border border-white/10 bg-slate-950/95 p-2 shadow-2xl shadow-black/30 backdrop-blur-md">
-          <div className="flex items-center gap-2">
-            <Link
-              href="https://fabulousmedia.in/"
-              target="_blank"
-              className="block h-10 w-10 overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-yellow-400"
-              aria-label="Fabulous Media"
-            >
-              <img
-                src="/fabulousmedia.webp"
-                alt="Fabulous Media"
-                className="h-full w-full object-contain"
-              />
-            </Link>
+        {/* POWERED BY */}
+<div className="mt-5 flex justify-end">
+  <div className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3 py-2 transition-all duration-300 hover:bg-white/10">
 
-            <Link
-              href="https://gocommercially.com/"
-              target="_blank"
-              className="block h-10 w-10 overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-yellow-400"
-              aria-label="Go Commercially"
-            >
-              <img
-                src="/gocommercially.webp"
-                alt="Go Commercially"
-                className="h-full w-full object-contain"
-              />
-            </Link>
-          </div>
-        </div>
+    <a
+      href="https://fabulousmedia.in/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="opacity-90 hover:opacity-100 transition-opacity"
+      aria-label="FabulousMedia"
+    >
+      <img
+        src="/fabulousmedia.webp"
+        alt="FabulousMedia"
+        className="h-3 w-auto"
+      />
+    </a>
 
+    <span className="h-3 w-px bg-white/30" />
+
+    <a
+      href="https://gocommercially.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="opacity-200 hover:opacity-200 transition-opacity"
+      aria-label="GoCommercially"
+    >
+      <img
+        src="/gocommercially.webp"
+        alt="GoCommercially"
+        className="h-3 w-auto"
+      />
+    </a>
+
+  </div>
+</div>
         <div className="w-full mt-10 px-6 text-xs text-text-light">
           &copy; {new Date().getFullYear()} Movodream. All rights reserved.
         </div>
